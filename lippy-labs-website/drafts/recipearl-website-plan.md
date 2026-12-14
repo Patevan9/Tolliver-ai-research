@@ -70,3 +70,4 @@ Never describe them on the website or in the policy as available until they are 
 
 - Dec 10, 2026: CAPTRAZE key art and official icon PUBLISHED (patevan9.github.io main 791fbe3). Page hero is now the 1024x500 key art (title kept for screen readers), homepage card uses it, official icon is the favicon and homepage icons. Live hashes verified; app-ads.txt unchanged.
 - Dec 10, 2026: Sitemap PUBLISHED (main e55de2f): added 11 Tolliver pages + CAPTRAZE; removed noindex from CAPTRAZE page (now indexable). Live verified. Tolliver repo canonicals/sitemap still use patevan9.github.io (301 to new domain) - optional future tidy-up.
+- Dec 14, 2026: Recipearl NOW ON GOOGLE PLAY update PUBLISHED (main 3991c23): status text, white Play badge (recipearl/google-play-badge-white.png) on Recipearl page + homepage section, footer link, Explore list link. Live verified.
