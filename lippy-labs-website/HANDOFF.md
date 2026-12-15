@@ -76,7 +76,7 @@ Main-site sections: `/recipearl/`, `/clearbg/`, `/glucose-privacy.html`, `/captr
 ## Line to paste into a new conversation
 
 > Please read `lippy-labs-website/HANDOFF.md` and `lippy-labs-website/drafts/recipearl-website-plan.md`
-> in my Tolliver-ai-research repo (Patevan9/Tolliver-ai-research), then help me with my websites. Same rules as before.
+> in my Tolliver-ai-research repo (Patevan9/Tolliver-ai-research, branch `ccr-357da6f5-haeb8w`), then help me with my websites. Same rules as before.
 
 ---
 Copyright © 2026 Patrick Evan Lippy. All rights reserved.
