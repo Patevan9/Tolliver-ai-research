@@ -42,3 +42,14 @@ Draft branch stage2-c3, not published. Lines starting '<' are BEFORE, '>' are AF
 > Google's tools inside the app send Google some device, usage and diagnostic information.
 ```
 
+
+## Update Dec 16 (after Recipearl Claude's review)
+
+```
+<   Last updated: December 15, 2026
+>   Last updated: December 16, 2026
+<   Like any web browser, this visit lets the website, and services the page uses, see your phone's internet (IP) address and that a phone browser is visiting. The website handles this under its own privacy policy.
+>   Like any web browser, this visit lets the website, and services the page uses, see your phone's internet (IP) address and that a phone browser is visiting. The website may also store cookies or similar data inside Recipearl, as it would in a browser. The website handles this under its own privacy policy.
+<   ML Kit collects and sends Google device and app information (such as your phone model, Android version and app version), an identifier for this installation of the app, and usage, performance and diagnostic information (such as how long a reading took and any errors). Google uses it to maintain and improve ML Kit. Because it includes an identifier, this information is not anonymous. It does not include your photo or the words in it.
+>   ML Kit collects and sends Google device and app information, an identifier, and usage, performance and diagnostic information. Google describes this in its ML Kit data disclosure (link below). Because it includes an identifier, this information is not anonymous. It does not include your photo or the words in it.
+```
