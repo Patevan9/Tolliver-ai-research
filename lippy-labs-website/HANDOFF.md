@@ -52,7 +52,7 @@ Main-site sections: `/recipearl/`, `/clearbg/`, `/glucose-privacy.html`, `/captr
 
 ## Current state (Dec 15, 2026)
 
-- **Recipearl:** now on Google Play
+- **Recipearl:** now on Google Play. Dec 16: Premium redesign published (main 5e59e59): Free vs Premium, gold crown, recipes-always-yours, FAQ; privacy/terms updated for 1.0.1. Keep /recipearl/privacy.html address (Play Data safety links to it).
   (play.google.com/store/apps/details?id=com.lippyrobotics.recipearl). Site shows
   "Now on Google Play" with a white Play badge. Main commit 3991c23.
 - **Rollabop:** on Google Play.
