@@ -95,3 +95,4 @@ Optional: the same 3 in dark mode. Use sample recipes only, no personal photos o
 - Patrick will send the 3 screenshots. Also showcase the improved Shopping List and Saved Plans.
 - Never announce: Smart Import improvements, Instacart, anything unreleased.
 - The full update is published only after 1.0.6 is live on Google Play and Patrick approves the draft.
+- Dec 22, 2026: Branding fix PUBLISHED (main 5e07161). Live: 0 mentions on all 6 Recipearl pages incl. hidden FAQ labels; only 4 files changed; all 22 other site files match; app-ads.txt unchanged; lippyrobotics.github.io untouched. Slogan placement approved and kept in the larger proposal.
