@@ -83,3 +83,15 @@ Optional: the same 3 in dark mode. Use sample recipes only, no personal photos o
 - Title: "Recipearl: Recipe Manager and Meal Planner for Android" (check the current title first).
 - FAQ hidden labels regenerate from the new FAQ text. Sitemap dates updated.
 - Later, separate: a third guide page "How to plan a week of meals on Android".
+
+## Patrick's decisions (Dec 22, 2026)
+- PERMANENT: no competitor names or branding anywhere on the website. Branding fix drafted on branch
+  `recipearl-branding` (5e07161), waiting for approval.
+- Approved: category groups in the comparison table; cozy design, colors and gold Premium kept; feature text,
+  cards, FAQs and SEO as proposed; make clear that recipes and saved meal plans stay after Premium ends;
+  prominently say Free and Premium are both ad-free.
+- New slogan to place: "Smart enough to help. Simple enough to enjoy." Supporting line: "Your kitchen. Your
+  recipes. No ads. Ever."
+- Patrick will send the 3 screenshots. Also showcase the improved Shopping List and Saved Plans.
+- Never announce: Smart Import improvements, Instacart, anything unreleased.
+- The full update is published only after 1.0.6 is live on Google Play and Patrick approves the draft.
