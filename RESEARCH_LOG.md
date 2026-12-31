@@ -1451,3 +1451,159 @@ or change to `Qwen2.5-1.5B-Instruct Q4_K_M`'s settled role as Tolliver's
 stable conversational reference; any speaker-attribution or ADM-Planner-
 inspired implementation; any `tolliver-core`, Android, or
 `Patevan9/Scout` change; any new OPEN entry in `SCOUT_AI_RESEARCH_IDEAS.md`.
+## 2026-12-31
+
+**VERIFIED** — Anthropic's terms restrict training AI models on Claude's
+outputs. Read directly from the three public pages on 2026-12-31 (short
+verbatim fragments; not every word of each page was reviewed):
+
+- **Usage Policy** (anthropic.com/legal/aup, effective Dec 8, 2026), applies
+  to all users: do not "Use outputs to train an AI model (e.g., "model
+  scraping" or "model distillation") without prior authorization from
+  Anthropic". This is not limited to competing models.
+- **Consumer Terms** (anthropic.com/legal/consumer-terms, effective Oct 8,
+  2025), Claude.ai / Pro: use restriction against "develop any products or
+  services that compete with our Services", in the same item as "develop or
+  train any artificial intelligence or machine learning algorithms or models".
+- **Commercial Terms** (anthropic.com/legal/commercial-terms, effective Jun 17,
+  2025), API / business: no use "to build a competing product or service,
+  including to train competing AI models", "except as expressly approved by
+  Anthropic".
+
+None of the three pages restricts using Claude to write code for, design
+evaluations of, run, compare, or fine-tune third-party open models. Claude
+helping build Tolliver's tools, tests and pipeline is unaffected.
+
+Owner's stated intent (Patrick, 2026-12-31): Tolliver is not meant to
+compete with Claude, ChatGPT, Gemini or any general-purpose assistant. This
+matches this repo's stated goal ("not one that competes with ChatGPT or
+Claude").
+
+**DESIGN IDEA** — Rule for the fine-tuning stage (sequencing step 7) and any
+earlier training experiment: **Claude-written material is evaluation-only,
+never training data**, unless Anthropic gives prior authorization first.
+
+- Evaluating a model against Claude-written test cases (for example the 23
+  `lab/household_sim/` Stage 1 cases) is fine: that is testing, not
+  training.
+- Using those cases, or any other Claude-written answers, as fine-tuning or
+  distillation data is not allowed without prior authorization.
+- Training data should come from Patrick's own real Tolliver interactions,
+  material Patrick writes himself, or a teacher model whose license permits
+  it (the current planned teacher is Qwen3-8B; check its own license
+  separately).
+
+**OPEN QUESTION** — Re-check all three pages before any training step
+begins. Terms change, and this entry is a snapshot, not legal advice.
+
+**Liquid d1 bounded-decision research — governing guardrails recorded, no
+investigation performed (originally agreed in conversation in mid-October
+2026; committed to the persistent record only now, as part of a broader
+status-handoff refresh, so the agreement is not lost to conversation
+history alone):**
+
+1. **Compare against Imajev first.** d1 belongs in the same broad
+   category as Imajev-2B — bounded/typed decision models, not
+   conversational LLMs. Before proposing any new Tolliver component, ask
+   whether d1 reveals genuinely new architectural pressure Imajev research
+   didn't already identify; if not, record it as corroboration. No new
+   decision layer, coordinator, or Brick #3 from terminology differences
+   alone.
+2. **Treat `d1-omni-600M` as experimental.** Its published Decision Index
+   is substantially below `d1-3B`; small size does not establish
+   sufficient capability. Keep size/architecture, demonstrated decision
+   capability, and Tolliver-specific usefulness as three separate
+   questions.
+3. **Be precise about multimodality.** Current `d1-omni-600M` supports
+   text/JSON+image or text/JSON+one audio clip (≤30s, English
+   speaker/assistant-oriented) — never image+audio together in one
+   request.
+4. **Investigate "unknown," don't assume it exists.** Documented answer
+   types are yes/no, named choice, and score/probability — no confirmed
+   Imajev-style built-in abstention output. Research question: how
+   should insufficient evidence be represented — an explicit "unknown"
+   choice Tolliver supplies, a confidence threshold Tolliver-owned logic
+   interprets, or documented model abstention if Liquid describes one
+   elsewhere? The model must never decide its own authority threshold; a
+   high probability is still only evidence/proposal, never permission,
+   truth, or action authorization.
+5. **Separate official and third-party quantization evidence.** Liquid
+   publishes an official `d1-omni` GGUF including Q8_0; any Q4/Q5/Q6
+   results under discussion are third-party and must be labeled as such.
+   The research question is how much decision drift is acceptable for
+   Tolliver-style bounded decisions, and whether lower-bit memory savings
+   justify that drift — not an assumption that Q8 is the answer merely
+   because it is more consistent. No quantization choice is authorized.
+6. **Upstream llama.cpp support (merged 2026-10-08) is new evidence, not
+   Android-proven.** Distinguish model loads/runs through upstream
+   llama.cpp from ordinary Android CPU compatibility, Snapdragon GPU/NPU
+   compatibility, actual RAM use, latency, sustained thermals, battery
+   consumption, and production maturity — none of the latter follows from
+   the former alone.
+7. **License needs an explicit risk finding, not legal advice.** The LFM
+   Open License v1.0's standard commercial-use grant is conditioned on the
+   user/legal entity remaining below the license's stated $10M
+   annual-revenue threshold, plus redistribution/modification/NOTICE/
+   attribution requirements — classify as no meaningful concern, a
+   manageable future commercial dependency, or a reason to avoid making
+   d1 strategically indispensable, compared explicitly against the
+   flexibility of Apache-2.0 models already researched here.
+8. **Preserve Tolliver's authority boundary.** Even with strong
+   performance, the flow remains: Tolliver supplies bounded
+   state/questions → model returns probabilities/classification →
+   Tolliver-owned deterministic logic interprets the result → Tolliver
+   decides what is allowed. A d1 result must never independently alter
+   TruthDb or the Habit Store, identify a person permanently, authorize
+   disclosure or physical action, decide that a scheduled event occurred
+   or a capability succeeded, bypass the Proposal Sandbox, or become
+   Tolliver's identity.
+
+**Final research question, posed but not answered — no investigation has
+been run:** does `d1-omni-600M` solve a concrete Tolliver problem better
+enough than the existing conversational-LLM + deterministic architecture
+to justify a future experiment? Possible conclusions, left open: strong
+research candidate; useful corroboration only; insufficient capability;
+licensing concern; runtime too immature; future experiment justified; NO
+BUILD. **Current status: guardrails on file; no model download, no model
+testing, no integration, no runtime change, no Qwen-baseline change, no
+Tolliver architecture change, no training experiment, and no
+investigation of any kind has been performed.** Fuller placement under an
+existing `SCOUT_AI_RESEARCH_IDEAS.md` entry (grouped with Imajev-2B under
+"Scout-specific model evaluation") is already drafted in the still-open
+documentation-reconciliation PR; not duplicated here to avoid a future
+merge conflict.
+
+**Noema 1.5 4B Fast/Deep — parked research note, no investigation
+performed (same origin and handling as the Liquid d1 entry above):** not
+a model-replacement candidate for Tolliver at this time;
+`Qwen2.5-1.5B-Instruct Q4_K_M`'s settled role as stable conversational
+reference is unaffected. The useful research is the *training approach*,
+not the model itself: explicitly rewarding models for finishing rather
+than reasoning indefinitely; targeted repair of repetitive/looping
+behavior using FTPO-style techniques; restoring instruction-following/
+general behavior after reasoning optimization; treating reasoning length
+as an efficiency tradeoff; and measuring whether a model produces the
+shortest sufficient reasoning, rather than simply maximizing reasoning
+capability. Potential future Tolliver-model-development metric: *useful
+answer per generated token* — relevant later to Android latency, battery
+use, heat, and conversational naturalness, if Tolliver ever does its own
+model development work. Licensing caution: Noema's weights are described
+as open-weight, not open-source — do not assume redistribution,
+modification, derivative-model, or commercial rights. **Boundaries held:
+no Noema model download, no model testing, no integration, no runtime
+changes, no Qwen-baseline change, no Tolliver architecture changes, no
+training experiment, no new Brick/component.** **Current conclusion:
+RESEARCH FURTHER — TRAINING METHODS / NO MODEL ADOPTION / NO BUILD.** If
+the existing research record already has an appropriate small-model
+training/distillation lane, this belongs as supporting material there
+(the same lane K2 Horizon 0.9B was tracked under in the pending
+documentation-reconciliation PR) rather than as a new architecture
+category — not placed there yet, for the same merge-conflict-avoidance
+reason as the Liquid d1 entry above.
+
+**Explicitly not decided or authorized by either entry above:** any
+model download, evaluation, benchmark run, or experiment for either
+model; any embedding/training/quantization work; any change to
+`Qwen2.5-1.5B-Instruct Q4_K_M`'s settled role; any `tolliver-core`,
+Android, or `Patevan9/Scout`/`Patevan9/Tolliver` change; any new OPEN
+entry in `SCOUT_AI_RESEARCH_IDEAS.md`.
