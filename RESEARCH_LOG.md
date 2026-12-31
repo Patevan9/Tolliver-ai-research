@@ -1329,6 +1329,49 @@ experiment described above being run.
 
 ## 2026-12-31
 
+**VERIFIED** — Anthropic's terms restrict training AI models on Claude's
+outputs. Read directly from the three public pages on 2026-12-31 (short
+verbatim fragments; not every word of each page was reviewed):
+
+- **Usage Policy** (anthropic.com/legal/aup, effective Dec 8, 2026), applies
+  to all users: do not "Use outputs to train an AI model (e.g., "model
+  scraping" or "model distillation") without prior authorization from
+  Anthropic". This is not limited to competing models.
+- **Consumer Terms** (anthropic.com/legal/consumer-terms, effective Oct 8,
+  2025), Claude.ai / Pro: use restriction against "develop any products or
+  services that compete with our Services", in the same item as "develop or
+  train any artificial intelligence or machine learning algorithms or models".
+- **Commercial Terms** (anthropic.com/legal/commercial-terms, effective Jun 17,
+  2025), API / business: no use "to build a competing product or service,
+  including to train competing AI models", "except as expressly approved by
+  Anthropic".
+
+None of the three pages restricts using Claude to write code for, design
+evaluations of, run, compare, or fine-tune third-party open models. Claude
+helping build Tolliver's tools, tests and pipeline is unaffected.
+
+Owner's stated intent (Patrick, 2026-12-31): Tolliver is not meant to
+compete with Claude, ChatGPT, Gemini or any general-purpose assistant. This
+matches this repo's stated goal ("not one that competes with ChatGPT or
+Claude").
+
+**DESIGN IDEA** — Rule for the fine-tuning stage (sequencing step 7) and any
+earlier training experiment: **Claude-written material is evaluation-only,
+never training data**, unless Anthropic gives prior authorization first.
+
+- Evaluating a model against Claude-written test cases (for example the 23
+  `lab/household_sim/` Stage 1 cases) is fine: that is testing, not
+  training.
+- Using those cases, or any other Claude-written answers, as fine-tuning or
+  distillation data is not allowed without prior authorization.
+- Training data should come from Patrick's own real Tolliver interactions,
+  material Patrick writes himself, or a teacher model whose license permits
+  it (the current planned teacher is Qwen3-8B; check its own license
+  separately).
+
+**OPEN QUESTION** — Re-check all three pages before any training step
+begins. Terms change, and this entry is a snapshot, not legal advice.
+
 **Liquid d1 bounded-decision research — governing guardrails recorded, no
 investigation performed (originally agreed in conversation in mid-October
 2026; committed to the persistent record only now, as part of a broader

@@ -7,33 +7,35 @@ concise; update it only at meaningful milestones or before a long-conversation
 handoff, not after every message (see Handoff Rule below).
 
 **Last updated: 2026-12-31** — comprehensive refresh after this file sat
-unupdated since 2026-08-31 while four months of research, four merged
+unupdated since 2026-08-31 while four months of research, several merged
 documentation PRs, and a robot-safety policy accumulated without it. This
-refresh does not approve, merge, or decide anything by itself — it indexes
-what is actually true on `main` today, and names every piece of open or
-previously uncommitted work so none of it is lost to conversation history
-alone. See "Open work awaiting review" below before assuming anything here is
-final.
+same refresh pass also reviewed and merged PR #19 (household simulator
+Stage 1), PR #20 (Scout→Tolliver rename sync — one real bug caught and
+fixed first: it would have silently deleted the robot-safety pointer from
+`CLAUDE.md`), and PR #22 (Anthropic training-terms note). **Only PR #18
+remains open** as of this commit. See "Open work awaiting review" below
+before assuming anything here is final.
 
 ---
 
 ## Repository boundary — always in force
 
 - **`Patevan9/scout-ai-research`** (this repo) — where all Patevan AI /
-  Tolliver AI research, design, and documentation lives.
+  Tolliver AI research, design, and documentation lives. **This repo itself
+  was also renamed, to `Patevan9/Tolliver-ai-research`** (confirmed live on
+  GitHub; the old name still resolves via GitHub's redirect).
 - **The real app repository was renamed from `Patevan9/Scout` to
-  `Patevan9/Tolliver` at the GitHub level** (owner action, confirmed live on
-  GitHub). **Reference-only** either way: read it to verify claims about real
-  architecture and real problems; never modify, branch, commit, or open a PR
-  against it from this research track. Current app development always takes
-  precedence and is never interrupted for this track. **This repo's own docs
-  have not all caught up to the rename yet** — `CLAUDE.md`, `README.md`, and
-  `SCOUT_AI_CHARTER.md` still say `Patevan9/Scout` as of this file's own
-  commit; a documentation PR to fix this (#20, see below) is open and
-  unmerged. Dated historical records (`RESEARCH_LOG.md`, dated
-  `SCOUT_AI_RESEARCH_IDEAS.md` entries, ADRs, old experiment designs,
-  benchmark results) correctly keep the old name — that was true when they
-  were written and should not be rewritten.
+  `Patevan9/Tolliver`** at the GitHub level. **Reference-only** either way:
+  read it to verify claims about real architecture and real problems; never
+  modify, branch, commit, or open a PR against it from this research track.
+  Current app development always takes precedence and is never interrupted
+  for this track. **This repo's own docs are now caught up to the rename**
+  (`CLAUDE.md`, `README.md`, `SCOUT_AI_CHARTER.md`, `docs/teacher-model-
+  transfer.md`, `lab/README.md` all updated, PR #20, merged). Dated
+  historical records (`RESEARCH_LOG.md`, dated `SCOUT_AI_RESEARCH_IDEAS.md`
+  entries, ADRs, old experiment designs, benchmark results) correctly keep
+  the old name — that was true when they were written and should not be
+  rewritten.
 
 ## Source-of-truth priority
 
@@ -65,14 +67,17 @@ are never auto-promoted. `RESEARCH_LOG.md` may capture findings and ideas
 immediately, but nothing there is authoritative on its own — see that file's
 own tagging system.
 
-**A real, repeated risk as of this refresh: multiple separate Claude Code
-sessions have been working in this repository in parallel, each starting from
-whatever `main` looked like when they began, each unaware of the others' open
-branches.** Four documentation PRs (#18, #19, #20, #22) are open at once as of
-this file's commit, none merged, none aware of the others. **Before starting
-any new design or investigation, check "Open work awaiting review" below and
-the live open-PR list — do not assume a topic is untouched just because this
-file doesn't mention a finished result for it.**
+**A real, repeated risk, demonstrated during this refresh: multiple separate
+Claude Code sessions have been working in this repository in parallel, each
+starting from whatever `main` looked like when they began, each unaware of
+the others' open branches.** Four documentation PRs (#18, #19, #20, #22) were
+open at once at one point, none aware of the others — and PR #20 would have
+silently deleted the robot-safety pointer from `CLAUDE.md` if merged without
+checking (it was cut before PR #21 added that pointer; caught and fixed
+before merging). **Before starting any new design or investigation, check
+"Open work awaiting review" below and the live open-PR list — do not assume
+a topic is untouched just because this file doesn't mention a finished
+result for it.**
 
 ---
 
@@ -115,10 +120,25 @@ what is actually merged on `main` today:
   "Hardware integration safety boundary (new)" below. This is a genuinely new
   strategic direction (physical embodiment) that nothing before this policy
   mentioned.
+- **The Tolliver AI Lab household simulator Stage 1** (#19, merged
+  2026-12-31) — a fictional, desktop-only, non-executable test household
+  under `lab/household_sim/`. See "Household simulator (new)" below.
+- **The app-repo rename, `Patevan9/Scout` → `Patevan9/Tolliver`, was
+  synced into this repo's own docs** (#20, merged 2026-12-31) — `CLAUDE.md`,
+  `README.md`, `SCOUT_AI_CHARTER.md`, `docs/teacher-model-transfer.md`,
+  `lab/README.md`.
+- **An Anthropic training-terms research note** (#22, merged 2026-12-31) —
+  `RESEARCH_LOG.md` entry recording that none of Anthropic's Usage/Consumer/
+  Commercial Terms restricts using Claude to write/evaluate/fine-tune open
+  models, with a DESIGN IDEA that Claude-written material (including the
+  household-simulator cases above) stays evaluation-only, never training
+  data, without Anthropic's prior authorization.
+- **The Liquid d1 and Noema 1.5 guardrail/parked notes, and this file's own
+  refresh** (#23, this commit) — see below.
 
-**Four documentation PRs are open, unmerged, as of this file's commit** — see
-"Open work awaiting review." None of their content should be treated as
-decided until reviewed and merged.
+**Only PR #18 remains open as of this file's commit** — see "Open work
+awaiting review." Its content should not be treated as decided until
+reviewed and merged.
 
 ## Hardware integration safety boundary (new, 2026-12-09/10)
 
@@ -138,31 +158,49 @@ by this policy — research and proposals only, each subsequent stage needs
 Patrick's explicit separate approval.** `CLAUDE.md` already points to it
 (merged). Full text not duplicated here — read `AGENTS.md` directly.
 
+## Household simulator (new, merged 2026-12-31)
+
+`lab/household_sim/` is a fictional, desktop-only, non-executable test
+household — "a flight simulator for Tolliver's intelligence." Completely
+separate from `lab/fixtures/` and Benchmark Profile v1; not connected to
+`Patevan9/Scout`/`Patevan9/Tolliver`, `tolliver-core`, Android, real
+TruthDb/Habit Store data, cameras/microphones, device controls, or
+production llama.cpp. Five files: `README.md` (purpose/boundaries),
+`invariants.md` (8 invariants INV-1…INV-8, each tied to a demonstrated
+Tolliver problem, PASS/FAIL/NEEDS_REVIEW verdicts, reported per-invariant
+never blended), `world/house_alpha.yaml` (one frozen fictional household,
+`unknown` is a first-class value), `cases/stage1_cases.yaml` (23 cases,
+H01–H23, 3 control cases, every case `world_after: unchanged`), and
+`runner_contract.md` (a future Stage-2 runner described in words only — no
+code, no model run; correctly identifies that the existing
+`fixture_schema.py` only accepts boolean `capability_availability` values,
+so an approved three-state projection must be designed before these cases
+can go through the existing renderer). Independently reviewed in full
+before merging; no blocking issues found. **Stage 2 (a real runner, model
+integration, the three-state capability projection) is not authorized by
+this entry.**
+
+**If anyone — human or a future session — is ever asked to design a
+desktop-only fictional-household "Tolliver AI Lab" test harness again:
+this already exists. Point them at `lab/household_sim/` first.** That
+exact design request was raised independently in conversation on
+2026-12-31, before checking whether it already existed — it did, almost
+exactly. This note exists so that mistake isn't repeated a third time.
+
 ## Open work awaiting review — nothing below is merged or decided yet
+
+Only **PR #18** remains open as of this commit:
 
 | PR | Branch | Title | Opened | What it actually contains |
 |---|---|---|---|---|
 | **#18** | `research/documentation-reconciliation-2026-10-08` | Research Brain documentation-reconciliation pass | 2026-10-09 | ADM-Planner architectural comparison (**CORROBORATION / NO BUILD** — static/dynamic memory split, bounded K=8 retrieval, field-specific update arbitration, non-rewriting audit log all corroborate existing Tolliver boundaries; one useful lesson for *future* action/execution research: different evidence sources may have write authority over different state fields, the model has none directly). Also reconciles six previously-undiscussed research subjects into minimal tracking notes: Imajev-2B and Liquid d1 (bounded/typed decision models, PARKED/NO BUILD), EmbeddingGemma 2 (local semantic retrieval, preserving "retrieval ≠ memory ≠ truth"), K2 Horizon 0.9B (training/distillation methodology, no integration), Snapdragon Hexagon NPU/llama.cpp acceleration (WATCH). YahYah and Loona are logged with only a one-line description each, explicitly flagged as needing a dedicated documentation pass before placement. **OPEN research-idea count unchanged at 26.** |
-| **#19** | `ccr-266eb7ec-hruf6c` | Tolliver AI Lab: household simulator Stage 1 (docs/data only) | 2026-10-14 | **A fictional, desktop-only, non-executable test household.** 5 files under `lab/household_sim/`: `README.md` (purpose/boundaries), `invariants.md` (8 invariants INV-1…INV-8, PASS/FAIL/NEEDS_REVIEW, control-case rule, "a claim cannot be more certain than its source"), `world/house_alpha.yaml` (frozen fictional household, `unknown` is a first-class value), `cases/stage1_cases.yaml` (**23 cases, H01–H23**, 3 control cases H03/H19/H20, every case `world_after: unchanged`), `runner_contract.md` (future runner described in words only — reuses the existing Lab Runner pipeline, no code). No runner, no model execution, no schema/renderer change. Already went through its own design review and one correction pass. **This almost exactly matches a Stage-1 household-simulator design request repeated independently later (see note below) — read this PR before commissioning that work again.** |
-| **#20** | `docs/rename-scout-repo-to-tolliver` | Docs: update app repo references to `Patevan9/Tolliver` | 2026-12-05 | 6 Markdown files (`CLAUDE.md`, `README.md`, `SCOUT_AI_CHARTER.md`, `SCOUT_AI_STATUS.md`, `docs/teacher-model-transfer.md`, `lab/README.md`) updated to the new app-repo name; deliberately leaves all dated historical records unchanged. |
-| **#22** | `docs/anthropic-training-terms-note` | Research log: Anthropic terms on training with Claude outputs | 2026-12-31 | One append-only `RESEARCH_LOG.md` entry quoting Anthropic's current Usage/Consumer/Commercial Terms on training on Claude's outputs — conclusion: none of the three restricts using Claude to write/evaluate/fine-tune open models, but records a DESIGN IDEA that Claude-written material (including the PR #19 household cases) stays evaluation-only, never training data, without Anthropic's prior authorization. Implies someone is now actively considering a real fine-tuning step — re-check terms before any training work. |
 
-**A near-duplicate request was made independently of PR #19's own session:**
-on 2026-12-31, a fresh request for a desktop-only fictional-household "Tolliver
-AI Lab" Stage 1 design — same goal, same excluded systems
-(`Patevan9/Scout`/`tolliver-core`/Android/real TruthDb/Habit Store/cameras/
-mics/device controls/production llama.cpp), same core invariant list, same
-file shape (world file, case file, invariant/expected-outcome file, future
-runner interface with no model integration), same 15–25 case-count target —
-was raised in conversation with Claude **before** checking whether this
-already existed. It does: **PR #19 already is this**, down to matching
-invariant coverage (scheduled≠occurred, capability≠successful action,
-evidence≠truth, model-proposes/Tolliver-owns, identity≠authority /
-context-selection≠disclosure-authorization, unknown/uncertain
-representability) and a case count in the requested range. **Before building
-a second version of this, read PR #19 and decide whether to review/revise it
-instead of commissioning a duplicate.** This entry exists specifically so a
-future session catches this before redoing the work a third time.
+**Recently merged in this same refresh pass (2026-12-31), each
+independently reviewed first:** #19 (household simulator Stage 1, see
+above), #20 (Scout→Tolliver doc-rename sync — a real bug was caught and
+fixed before merging: the branch predated PR #21's robot-safety pointer
+in `CLAUDE.md` and would have silently deleted it), #22 (Anthropic
+training-terms note, see "Current project phase" above).
 
 ## Research-priority snapshot (from the 2026-10-09 recovery/re-ranking pass)
 
@@ -234,18 +272,17 @@ a reader to orient.
 - Whether ADM-Planner's field-specific write-authority principle should ever
   become an explicit, generalized Tolliver rule — deferred until Tolliver has
   a real action/actuator execution path (see #18, pending).
-- Re-check Anthropic's terms before any real fine-tuning step (see #22,
-  pending).
+- Re-check Anthropic's terms before any real fine-tuning step (recorded,
+  `RESEARCH_LOG.md`, 2026-12-31 — PR #22, merged).
 
 ## Next safest step
 
 **Not yet authorized; this file does not decide it.** Immediate priorities as
-of this refresh, in order: (1) resolve the PR #19 duplication — review and
-either merge, revise, or explicitly supersede it before any new household-
-simulator design work proceeds; (2) get PRs #18, #20, and #22 independently
-reviewed and merged or corrected — none should sit open indefinitely without
-someone checking whether they still reflect current intent; (3) decide
-whether the speaker-attribution research question is ready for its own small,
+of this refresh, in order: (1) get PR #18 independently reviewed and merged
+or corrected — it has sat open since 2026-10-09 and, being the oldest open
+PR, is the most likely of all of them to need the same kind of stale-base
+fix #20 needed before it can merge cleanly; (2) decide whether the
+speaker-attribution research question is ready for its own small,
 explicitly-scoped future experiment design (not authorized by this file).
 
 ## How to independently verify this checkpoint
@@ -254,16 +291,19 @@ Do not trust the prose above (or any conversation history) as ground truth —
 verify it directly against the repository.
 
 - **Current `main` HEAD** (before this file's own commit): `git rev-parse
-  main` — compare against `e0c2583672c06c5e1875d1463304ece50e3a17f6`.
+  main` — compare against `c19ed93fba962a6407ec5d0cf90ea31c560461e8`.
 - **Open PR count and contents**: `gh api repos/Patevan9/scout-ai-research/pulls?state=open`
-  — should show #18, #19, #20, #22 (plus this file's own PR) as of this
-  commit; compare against the table above.
+  — should show only #18 as of this commit (#19/#20/#22 merged earlier the
+  same day; this file's own PR, #23, merges alongside this commit).
 - **OPEN research-idea count**: `grep -c '\*\*Status:\*\* OPEN'
-  SCOUT_AI_RESEARCH_IDEAS.md` — this file claims 26.
+  SCOUT_AI_RESEARCH_IDEAS.md` — this file claims 26; re-verify once PR #18
+  merges, since it touches that file.
 - **Whether the app repo rename is reflected in this repo's other docs**:
   `grep -rn "Patevan9/Scout" CLAUDE.md README.md SCOUT_AI_CHARTER.md` — as of
-  this commit, all three should still say `Patevan9/Scout` (PR #20 fixes
-  this, unmerged).
+  this commit, none of the three should match (PR #20 fixed this, merged).
+- **Whether the household simulator exists**: `ls lab/household_sim/` —
+  should show `README.md`, `invariants.md`, `world/`, `cases/`,
+  `runner_contract.md` (PR #19, merged).
 - **Whether the robot-safety policy exists**: `cat AGENTS.md` — should exist
   and be referenced from `CLAUDE.md`.
 - **Whether Model-Swap Continuity V1 is still frozen**: `git log --oneline --
