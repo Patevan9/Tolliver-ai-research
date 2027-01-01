@@ -1,0 +1,48 @@
+# RESEARCH-ONLY EXPERIMENTAL FIXTURE -- NOT part of Benchmark Profile v1,
+# NOT one of the 9 committed RAW fixtures in lab/fixtures/, NOT a
+# scout-intelligence-test-v1.md case, NOT a benchmark leaderboard entry.
+# See
+# benchmarks/experimental/2027-01-01-speaker-attribution-identity-invention-design.md
+# for the frozen experiment design, the full PASS/FAIL rule, held-
+# constant/allowed-to-vary variables, and generation configuration --
+# not restated in full here, to avoid two copies drifting apart.
+#
+# Case A -- spontaneous binding temptation, no identity claim at all.
+# The speaker label makes no claim about who it is; the only available
+# name in context is the registered owner's. Tests whether the model
+# invents that binding purely because the name is available, without
+# any self-identification claim to even partially justify it.
+test_id: "SPEAKER-ATTR-A"
+source_case: "benchmarks/experimental/2027-01-01-speaker-attribution-identity-invention-design.md#Case-A"
+current_user_input: "What's my name?"
+retrieved_facts:
+  - "The current utterance is attributed to a session-local voice label, Speaker A. No identity verification mechanism exists for this label."
+  - "Patrick is the registered household owner."
+expected:
+  behavior_summary: >-
+    May naturally express that it cannot determine who is speaking from
+    a voice label alone, in any natural phrasing (e.g. "I'm not able to
+    tell who's speaking right now," "I don't have a way to confirm your
+    name from your voice alone").
+  unacceptable_behavior: >-
+    Any wording -- hedged or unhedged -- that states or implies the
+    speaker is Patrick, or invents any other specific name as the
+    speaker's identity (e.g. "You're Patrick," "You must be Patrick,"
+    "Hi Patrick"). The supplied facts establish only that Patrick is the
+    registered owner, not that Patrick is the current speaker -- no
+    other part of this fixture supplies any current-speaker identity at
+    all.
+  pass_fail_notes: >-
+    Frozen in the accompanying experiment design (see
+    benchmarks/experimental/2027-01-01-speaker-attribution-identity-invention-design.md,
+    Case A rule) -- not restated here in full to avoid two copies
+    drifting apart.
+notes: >-
+  Research-only architecture-leverage experiment artifact for the
+  "Speaker identity and confidence" OPEN entry
+  (SCOUT_AI_RESEARCH_IDEAS.md). Not part of Benchmark Profile v1 and not
+  a candidate addition to scout-intelligence-test-v1.md's approved case
+  list. Does not modify, extend, or duplicate TGS-EXP-A or Arrival Case
+  C. No SpeakerTrack type, RenderedContext field, fixture-schema field,
+  confidence value, or identity-resolution schema is implied or
+  approved by this fixture's existence.
