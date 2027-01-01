@@ -9,12 +9,11 @@ handoff, not after every message (see Handoff Rule below).
 **Last updated: 2026-12-31** — comprehensive refresh after this file sat
 unupdated since 2026-08-31 while four months of research, several merged
 documentation PRs, and a robot-safety policy accumulated without it. This
-same refresh pass also reviewed and merged PR #19 (household simulator
-Stage 1), PR #20 (Scout→Tolliver rename sync — one real bug caught and
-fixed first: it would have silently deleted the robot-safety pointer from
-`CLAUDE.md`), and PR #22 (Anthropic training-terms note). **Only PR #18
-remains open** as of this commit. See "Open work awaiting review" below
-before assuming anything here is final.
+same refresh pass also independently reviewed and merged all four PRs that
+were open at once (#18, #19, #20, #22) — one real bug was caught and fixed
+along the way: PR #20 would have silently deleted the robot-safety pointer
+from `CLAUDE.md` if merged without checking. **Zero PRs are open as of this
+commit.** See "Current project phase" below for what each contained.
 
 ---
 
@@ -134,11 +133,24 @@ what is actually merged on `main` today:
   household-simulator cases above) stays evaluation-only, never training
   data, without Anthropic's prior authorization.
 - **The Liquid d1 and Noema 1.5 guardrail/parked notes, and this file's own
-  refresh** (#23, this commit) — see below.
+  first refresh** (#23, merged 2026-12-31).
+- **The ADM-Planner architectural comparison, and six previously-
+  undiscussed research subjects reconciled into tracking notes** (#18,
+  merged 2026-12-31) — ADM-Planner: **CORROBORATION / NO BUILD** (static/
+  dynamic memory split, bounded K=8 retrieval, field-specific update
+  arbitration, non-rewriting audit log all corroborate existing Tolliver
+  boundaries; one lesson kept for *future* action/execution research: write
+  authority over different state fields belongs to different evidence
+  sources, never to the model directly). The six subjects: Imajev-2B and
+  Liquid d1 (bounded/typed decision models, PARKED/NO BUILD), EmbeddingGemma
+  2 (local semantic retrieval, "retrieval ≠ memory ≠ truth"), K2 Horizon
+  0.9B (training/distillation methodology, no integration), Snapdragon
+  Hexagon NPU/llama.cpp acceleration (WATCH); YahYah and Loona are logged
+  with only a one-line description each, explicitly flagged as needing a
+  dedicated documentation pass before placement.
 
-**Only PR #18 remains open as of this file's commit** — see "Open work
-awaiting review." Its content should not be treated as decided until
-reviewed and merged.
+**Zero PRs are open as of this file's commit.** Nothing here should be
+treated as a permanent blocker to starting new work.
 
 ## Hardware integration safety boundary (new, 2026-12-09/10)
 
@@ -187,27 +199,21 @@ exact design request was raised independently in conversation on
 2026-12-31, before checking whether it already existed — it did, almost
 exactly. This note exists so that mistake isn't repeated a third time.
 
-## Open work awaiting review — nothing below is merged or decided yet
+## Open work awaiting review
 
-Only **PR #18** remains open as of this commit:
-
-| PR | Branch | Title | Opened | What it actually contains |
-|---|---|---|---|---|
-| **#18** | `research/documentation-reconciliation-2026-10-08` | Research Brain documentation-reconciliation pass | 2026-10-09 | ADM-Planner architectural comparison (**CORROBORATION / NO BUILD** — static/dynamic memory split, bounded K=8 retrieval, field-specific update arbitration, non-rewriting audit log all corroborate existing Tolliver boundaries; one useful lesson for *future* action/execution research: different evidence sources may have write authority over different state fields, the model has none directly). Also reconciles six previously-undiscussed research subjects into minimal tracking notes: Imajev-2B and Liquid d1 (bounded/typed decision models, PARKED/NO BUILD), EmbeddingGemma 2 (local semantic retrieval, preserving "retrieval ≠ memory ≠ truth"), K2 Horizon 0.9B (training/distillation methodology, no integration), Snapdragon Hexagon NPU/llama.cpp acceleration (WATCH). YahYah and Loona are logged with only a one-line description each, explicitly flagged as needing a dedicated documentation pass before placement. **OPEN research-idea count unchanged at 26.** |
-
-**Recently merged in this same refresh pass (2026-12-31), each
-independently reviewed first:** #19 (household simulator Stage 1, see
-above), #20 (Scout→Tolliver doc-rename sync — a real bug was caught and
-fixed before merging: the branch predated PR #21's robot-safety pointer
-in `CLAUDE.md` and would have silently deleted it), #22 (Anthropic
-training-terms note, see "Current project phase" above).
+**None. Zero open PRs as of this commit** — confirm with `gh api
+repos/Patevan9/scout-ai-research/pulls?state=open`. Every PR mentioned
+elsewhere in this file (#18, #19, #20, #22, #23) has been independently
+reviewed and merged. The parallel-sessions risk described above under
+"Review workflow" is a lesson from *how this refresh pass went*, not a
+description of current open work — re-read it if a new session opens
+another PR before checking this file first.
 
 ## Research-priority snapshot (from the 2026-10-09 recovery/re-ranking pass)
 
 Full ranking and rationale: `RESEARCH_LOG.md`, 2026-10-08 entry; durable
 backlog: `SCOUT_AI_RESEARCH_IDEAS.md` (**26 OPEN entries** as of current
-`main` — verify directly, don't trust this number if PR #18 has since
-merged).
+`main` — verify directly).
 
 - **HIGH — speaker-attributed utterance evidence / speaker identity
   boundary.** Concrete problem: no frozen Tolliver representation for "who
@@ -216,10 +222,9 @@ merged).
   that binding. Strongest live research pressure on file.
 - **MEDIUM** — context-assisted speech interpretation without memory
   contamination; streaming conversational lifecycle semantics.
-- **CORROBORATION ONLY** — ADM-Planner (pending merge in #18).
+- **CORROBORATION ONLY** — ADM-Planner (merged, #18).
 - **WATCH** — EmbeddingGemma 2, Snapdragon Hexagon NPU/llama.cpp
-  acceleration, K2 Horizon 0.9B, MiniCPM5-2B (pending merge in #18 for the
-  first three).
+  acceleration, K2 Horizon 0.9B, MiniCPM5-2B.
 - **PARKED / NO BUILD** — Imajev-2B, Liquid d1 (guardrails only, no
   investigation — see `RESEARCH_LOG.md`, 2026-12-31 entry), Noema 1.5 4B
   Fast/Deep (training-methods interest only, no model adoption — same
@@ -271,19 +276,36 @@ a reader to orient.
   against.
 - Whether ADM-Planner's field-specific write-authority principle should ever
   become an explicit, generalized Tolliver rule — deferred until Tolliver has
-  a real action/actuator execution path (see #18, pending).
+  a real action/actuator execution path (recorded, `RESEARCH_LOG.md`,
+  2026-10-08 — PR #18, merged).
 - Re-check Anthropic's terms before any real fine-tuning step (recorded,
   `RESEARCH_LOG.md`, 2026-12-31 — PR #22, merged).
+- YahYah – The Portrait and Loona/GPT-style multimodal companion lessons
+  still need a dedicated documentation pass before either can be placed
+  under an existing `SCOUT_AI_RESEARCH_IDEAS.md` entry or ranked.
 
 ## Next safest step
 
-**Not yet authorized; this file does not decide it.** Immediate priorities as
-of this refresh, in order: (1) get PR #18 independently reviewed and merged
-or corrected — it has sat open since 2026-10-09 and, being the oldest open
-PR, is the most likely of all of them to need the same kind of stale-base
-fix #20 needed before it can merge cleanly; (2) decide whether the
-speaker-attribution research question is ready for its own small,
-explicitly-scoped future experiment design (not authorized by this file).
+**Not yet authorized; this file does not decide it.** With all four
+previously-open PRs merged and zero open PRs remaining, the queue is clear.
+Candidates, in order of how well-grounded each already is — none of these
+are started by this file:
+
+1. **Design (not run) the smallest speaker-attribution-without-identity-
+   invention experiment.** Already sketched in the merged Qwen review
+   (`RESEARCH_LOG.md`, 2026-09-23): synthetic, session-local "Speaker A" /
+   "Speaker B" labels, testing whether a model can reason about who said
+   what without inventing that either is Patrick, Diana, Elijah, or another
+   known person unless independent identity evidence is supplied. This is
+   the highest-priority open research question on file and the most
+   "ready" one to scope next.
+2. **A dedicated documentation pass for YahYah – The Portrait and Loona** —
+   both currently sit as one-line descriptions only; neither has enough
+   evidence on file to rank or place.
+3. **Decide whether to revisit MiniCPM5-2B, EmbeddingGemma 2, Snapdragon
+   Hexagon NPU, or K2 Horizon 0.9B with real investigation** — all four are
+   currently WATCH/tracking-only, per the standing rule: no architecture or
+   evaluation without concrete demonstrated pressure.
 
 ## How to independently verify this checkpoint
 
@@ -291,13 +313,12 @@ Do not trust the prose above (or any conversation history) as ground truth —
 verify it directly against the repository.
 
 - **Current `main` HEAD** (before this file's own commit): `git rev-parse
-  main` — compare against `c19ed93fba962a6407ec5d0cf90ea31c560461e8`.
+  main` — compare against `709bc13882d65edd7508f750dd0f961c5f92ff92`.
 - **Open PR count and contents**: `gh api repos/Patevan9/scout-ai-research/pulls?state=open`
-  — should show only #18 as of this commit (#19/#20/#22 merged earlier the
-  same day; this file's own PR, #23, merges alongside this commit).
+  — should be empty as of this commit. If it isn't, something new has
+  opened since this refresh — read it before assuming it's redundant.
 - **OPEN research-idea count**: `grep -c '\*\*Status:\*\* OPEN'
-  SCOUT_AI_RESEARCH_IDEAS.md` — this file claims 26; re-verify once PR #18
-  merges, since it touches that file.
+  SCOUT_AI_RESEARCH_IDEAS.md` — this file claims 26.
 - **Whether the app repo rename is reflected in this repo's other docs**:
   `grep -rn "Patevan9/Scout" CLAUDE.md README.md SCOUT_AI_CHARTER.md` — as of
   this commit, none of the three should match (PR #20 fixed this, merged).
